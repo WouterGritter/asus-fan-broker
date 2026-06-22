@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WiX v4/v5 installer for asus-fan-broker.
+
+  Builds a per-machine MSI that:
+    * installs asus-fan-broker.exe + AsusWinIO64.dll into Program Files\asus-fan-broker,
+    * registers the "asus-fan-broker" Windows service (LocalSystem, auto-start)
+      and starts it,
+    * replaces an existing install in place (MajorUpgrade: stops the service,
+      swaps the files, restarts),
+    * removes the service and files on uninstall (Add/Remove Programs).
+
+  Build with the WiX toolset (install it via `dotnet tool install -g wix`):
+      wix build asus-fan-broker.wxs -b target\dist -arch x64 -o target\asus-fan-broker.msi
+  where `target\dist\` contains the two payload files (see build-msi.ps1).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <!-- Version defaults here but can be overridden with `wix build -d Version=...`. -->
+  <?ifndef Version ?>
+    <?define Version = "0.1.0" ?>
+  <?endif?>
+  <?define ServiceName = "asus-fan-broker" ?>
+
+  <Package
+      Name="ASUS Fan Broker"
+      Manufacturer="gritter.nl"
+      Version="$(var.Version)"
+      UpgradeCode="CA08E5B4-D226-4554-AB5A-ADC439782192"
+      Scope="perMachine"
+      Compressed="yes">
+
+    <!-- Replace any existing install; block downgrades with a clear message. -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <!-- Embed the payload into the .msi itself (single-file distributable). -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Install location: %ProgramFiles%\asus-fan-broker -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="asus-fan-broker" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="ASUS Fan Broker" Level="1">
+      <ComponentGroupRef Id="BrokerComponents" />
+    </Feature>
+
+    <ComponentGroup Id="BrokerComponents" Directory="INSTALLFOLDER">
+
+      <!-- The service binary + the service install/control definition. -->
+      <Component Id="BrokerExe" Bitness="always64">
+        <File Id="BrokerExe" Source="asus-fan-broker.exe" KeyPath="yes" />
+
+        <ServiceInstall
+            Id="BrokerServiceInstall"
+            Name="$(var.ServiceName)"
+            DisplayName="ASUS Fan Broker"
+            Description="Privileged broker that owns AsusWinIO64.dll and exposes fan control over a named pipe."
+            Type="ownProcess"
+            Start="auto"
+            ErrorControl="normal"
+            Account="LocalSystem"
+            Vital="yes" />
+
+        <!-- Start on install; stop on install (for upgrades) and uninstall;
+             delete on uninstall. Wait for each transition to complete. -->
+        <ServiceControl
+            Id="BrokerServiceControl"
+            Name="$(var.ServiceName)"
+            Start="install"
+            Stop="both"
+            Remove="uninstall"
+            Wait="yes" />
+      </Component>
+
+      <!-- The ASUS DLL, loaded by the service from its own directory. -->
+      <Component Id="AsusDll" Bitness="always64">
+        <File Id="AsusWinIO64Dll" Source="AsusWinIO64.dll" KeyPath="yes" />
+      </Component>
+
+    </ComponentGroup>
+
+  </Package>
+</Wix>
