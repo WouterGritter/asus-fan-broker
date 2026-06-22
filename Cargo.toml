@@ -2,6 +2,7 @@
 name = "asus-fan-broker"
 version = "0.1.0"
 edition = "2021"
+license = "GPL-3.0-or-later"
 description = "Privileged Windows service that owns AsusWinIO64.dll and brokers fan control over a named pipe."
 
 [[bin]]

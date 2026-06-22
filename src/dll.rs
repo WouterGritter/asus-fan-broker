@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wouter Gritter
+
 //! FFI bindings to `AsusWinIO64.dll`.
 //!
 //! On x64 Windows there is a single calling convention, so `extern "C"` matches

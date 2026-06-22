@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wouter Gritter
+
 //! Accept loop, per-connection handler, and request dispatch.
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};

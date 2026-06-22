@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wouter Gritter
+
 //! asus-fan-broker - privileged broker for AsusWinIO64.dll.
 //!
 //! Runs elevated (as a Windows service under LocalSystem, or `--console` for

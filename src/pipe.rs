@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wouter Gritter
+
 //! Low-level named-pipe server primitives over the Win32 API.
 //!
 //! Synchronous, blocking I/O: one OS thread per connection keeps the per-message

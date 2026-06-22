@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wouter Gritter
+
 //! Shared driver state guarded by a single mutex.
 //!
 //! Ownership model: exclusive single-owner. `init` takes ownership (keyed by

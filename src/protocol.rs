@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Wouter Gritter
+
 //! Wire protocol: one compact JSON object per line (`\n`-terminated).
 //!
 //! Requests are an internally-tagged enum on the `op` field. Responses are built
